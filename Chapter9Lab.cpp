@@ -33,37 +33,37 @@ int main()
     const int CLASS_SIZE = 20;
     studentType studentRoster[CLASS_SIZE];
     
-    // File stream declarations
     ifstream inFile;
     ofstream outFile;
     string inFileName, outFileName;
     
-    // TODO: Prompt for input file, check for success.
+   
     cout << "Input File Name: ";
     cin >> inFileName;
     inFile.open(inFileName);
-     if(!inFile.is_open())
+    if(!inFile.is_open())
     {
         cout << ("Error: Input file could not be opened") << endl;
         return 1;
     }
     
-    // TODO: Prompt for output file, check for success.
+   
     cout << "Output File Name: ";
     cin >> outFileName;
     outFile.open(outFileName);
-     if(!outFile.is_open())
+    if(!outFile.is_open())
     {
         cout << ("Error: Output file could not be opened") << endl;
+        inFile.close();
         return 1;
     }
-    // TODO: Call structural processing functions.
+   
     readStudentsData(inFile, studentRoster, CLASS_SIZE);
     assignGrades(studentRoster,CLASS_SIZE);
     int highestScore = findHighestScore(studentRoster,CLASS_SIZE);
     printGradeReport(outFile,studentRoster,CLASS_SIZE);
     printHighestScorers(outFile, studentRoster, CLASS_SIZE, highestScore);
-    // TODO: Close files.
+   
     inFile.close();
     outFile.close();
 
@@ -71,7 +71,7 @@ int main()
     
 }
  
-// TODO: Implement readStudentsData
+
 void readStudentsData(ifstream& inFile, studentType roster[], int size)
 {
     for(int i =0; i < size;i++)
@@ -80,7 +80,7 @@ void readStudentsData(ifstream& inFile, studentType roster[], int size)
     }
    
 }
-// TODO: Implement assignGrades
+
 void assignGrades(studentType roster[], int size)
 {
     for(int i = 0; i< size;i++)
@@ -100,7 +100,7 @@ void assignGrades(studentType roster[], int size)
         
     }
 }
-// TODO: Implement findHighestScore
+
 int findHighestScore(const studentType roster[], int size)
 {
     int highestScore = roster[0].testScore;
@@ -111,7 +111,7 @@ int findHighestScore(const studentType roster[], int size)
     }
     return highestScore;
 }
-// TODO: Implement printHighestScorers
+
 void printHighestScorers(ostream& out, const studentType roster[], int size, int highestScore)
 {
     out << "Highest Test Score: " << highestScore << endl;
@@ -127,7 +127,7 @@ void printHighestScorers(ostream& out, const studentType roster[], int size, int
         }
     }
 }
-// TODO: Implement printGradeReport
+
 void printGradeReport(ostream& out, const studentType roster[], int size)
 {
     
@@ -138,7 +138,7 @@ void printGradeReport(ostream& out, const studentType roster[], int size)
     out << "---------------------------------------------" <<endl;
     for(int i =0; i < size;i++)
     {
-        string name = roster[i].studentLName + " " + roster[i].studentFName;
+        string name = roster[i].studentLName + ", " + roster[i].studentFName;
         out << left << setw(27) << name << right << setw(6) << roster[i].testScore << right << setw(10) << roster[i].grade << endl;
 
     }
